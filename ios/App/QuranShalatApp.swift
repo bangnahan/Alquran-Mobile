@@ -30,6 +30,7 @@ struct Layar: UIViewRepresentable {
         if #available(iOS 16.4, *) { web.isInspectable = true }
         #endif
         context.coordinator.web = web
+        web.navigationDelegate = context.coordinator
         if let alamat = URL(string: "quran://app/index.html") {
             web.load(URLRequest(url: alamat))
         }
@@ -76,7 +77,7 @@ final class BerkasLokal: NSObject, WKURLSchemeHandler {
 }
 
 /// Menerima perintah dari halaman: izin, jadwal, tes, lokasi.
-final class Jembatan: NSObject, WKScriptMessageHandler, UNUserNotificationCenterDelegate, CLLocationManagerDelegate {
+final class Jembatan: NSObject, WKScriptMessageHandler, WKNavigationDelegate, UNUserNotificationCenterDelegate, CLLocationManagerDelegate {
     weak var web: WKWebView?
     private let pusat = UNUserNotificationCenter.current()
     private let gps = CLLocationManager()
@@ -111,6 +112,13 @@ final class Jembatan: NSObject, WKScriptMessageHandler, UNUserNotificationCenter
         default:
             jawab(nomor, ["ok": false])
         }
+    }
+
+    /// Tautan event dan donasi dibuka di Safari, bukan di dalam aplikasi.
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+        guard let url = navigationAction.request.url, url.scheme == "https" else { return .allow }
+        _ = await UIApplication.shared.open(url)
+        return .cancel
     }
 
     // MARK: Notifikasi

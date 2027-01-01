@@ -25,6 +25,12 @@ Ubah tampilan di `web/`, lalu jalankan `python3 alat/perbarui.py`. Skrip ini men
 
 Mencoba versi web: `python3 -m http.server -d web 8000`, lalu buka http://localhost:8000.
 
+## Mengubah event dan donasi
+
+Isinya ada di `web/konten.json`. Event hilang sendiri setelah `selesai`, program donasi hilang setelah `berakhir` (boleh dikosongkan), dan status pendaftaran mengikuti `buka` dan `tutup`. Waktu memakai format `2027-01-28T23:59:00+07:00`. Setelah mengubahnya, jalankan `python3 alat/perbarui.py`.
+
+Aplikasi hanya menautkan ke situs penyelenggara dan insandermawan.id, tidak memproses pembayaran.
+
 ## Memasang di server sendiri dengan Cloudflare Tunnel
 
 Butuh Docker dengan Compose.
@@ -52,7 +58,7 @@ Situs diberi tanda `noindex` supaya belum muncul di Google. Hapus barisnya di `s
 
 ## Status
 
-Versi uji. Proyek iPhone belum dicoba di perangkat asli, teks belum ditashih, dan jadwal perlu dicocokkan dengan jadwal resmi setempat. Versi Android dan program donasi menyusul.
+Versi uji. Proyek iPhone belum dicoba di perangkat asli, teks belum ditashih, dan jadwal perlu dicocokkan dengan jadwal resmi setempat. Versi Android menyusul.
 
 ## Sumber dan lisensi
 

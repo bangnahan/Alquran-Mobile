@@ -7,7 +7,7 @@ def r(a,b,n=1):
     assert h.count(a)==n,(h.count(a),a); h=h.replace(a,b)
 r('</style></head><body>','body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.ay{-webkit-user-select:text;user-select:text}\n</style></head><body>')
 r('.go i{','#jad li{align-items:center}#jad .on .bel{color:#1c1a08}.jm{display:flex;align-items:center;gap:6px}.bel{width:44px;margin:-10px -10px -10px 0;display:grid;place-items:center;color:var(--link)}.bel[aria-pressed=false]{color:var(--dim)}.bel svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}\n.nt{background:var(--soft);border-radius:16px;padding:8px 18px 12px;margin-top:22px}.nt label{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:600}.nt input{width:26px;height:26px;accent-color:var(--link)}.nt button{color:var(--link);font-weight:600}\n.go i{')
-r('<button class="go" id="lanjut"></button>','<div class="nt"><label for="nt">Notifikasi waktu shalat<input id="nt" type="checkbox"></label><p class="sm dim" id="nts" role="status"></p><button id="coba" hidden>Coba notifikasi, muncul dalam 10 detik</button></div>\n<button class="go" id="lanjut"></button>')
+r('<p class="sm dim note" id="kib">','<div class="nt"><label for="nt">Notifikasi waktu shalat<input id="nt" type="checkbox"></label><p class="sm dim" id="nts" role="status"></p><button id="coba" hidden>Coba notifikasi, muncul dalam 10 detik</button></div>\n<p class="sm dim note" id="kib">')
 # lokasi
 i=h.index("const ambilLokasi=");j=h.index("\n",i)
 h=h[:i]+"""// ---- jembatan ke fitur iPhone (App/QuranShalatApp.swift)
@@ -38,7 +38,7 @@ r("setGps();nx=null;tick()}});","setGps();nx=null;tick();pasang()}});")
 r("Periksa koneksi lalu buka ulang.","Tutup lalu buka ulang aplikasinya.",2)
 W='ios/www/'
 open(W+'index.html','w').write(h)
-for f in('quran.json','adhan.js','hafs.ttf','mushaf.json','jakarta.woff2'):shutil.copy('web/'+f,W+f)
+for f in('quran.json','adhan.js','hafs.ttf','mushaf.json','konten.json','jakarta.woff2'):shutil.copy('web/'+f,W+f)
 # nomor versi sw.js ikut isi berkas, supaya HP pengguna mengambil versi baru
 import hashlib
 d=hashlib.sha256()

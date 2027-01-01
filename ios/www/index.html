@@ -21,7 +21,7 @@ h1,h2,p{margin:0}.w{max-width:680px;margin:auto;padding-inline:max(20px,env(safe
 body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.ay{-webkit-user-select:text;user-select:text}
 </style></head><body><div id="sb"></div>
 
-<main id="shalat">
+<main id="beranda">
 <style>
 .hero{background:var(--deep);color:#fff;padding-top:calc(20px + env(safe-area-inset-top))}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -46,16 +46,42 @@ body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:trans
 #jad li{align-items:center}#jad .on .bel{color:#1c1a08}.jm{display:flex;align-items:center;gap:6px}.bel{width:44px;margin:-10px -10px -10px 0;display:grid;place-items:center;color:var(--link)}.bel[aria-pressed=false]{color:var(--dim)}.bel svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .nt{background:var(--soft);border-radius:16px;padding:8px 18px 12px;margin-top:22px}.nt label{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:600}.nt input{width:26px;height:26px;accent-color:var(--link)}.nt button{color:var(--link);font-weight:600}
 .go i{font-style:normal;color:var(--link);font-weight:600}
+#rk{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center}#rk li{padding:8px 0;border-radius:12px;font-size:13px;color:var(--dim)}#rk b{display:block;font-size:16px;font-weight:600;color:var(--ink)}#rk .on,#rk .on b{background:var(--sun);color:#1c1a08}
+#menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}#menu button{background:var(--soft);border-radius:16px;padding:14px 0 11px;display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:600}#menu svg{width:30px;height:30px;fill:none;stroke:var(--link);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.jd{display:flex;justify-content:space-between;align-items:center;margin-top:26px}.jd h2{font-size:20px}.jd button{color:var(--link);font-weight:600}
+.hlm{padding-top:calc(22px + env(safe-area-inset-top))}.hlm h1{font-size:32px;line-height:1.1}.bk{color:var(--link);font-weight:600;margin-top:-10px}
+.ev,.do{display:grid;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.ev{grid-template-columns:58px minmax(0,1fr)}.ev time{grid-row:span 4;align-self:start;background:var(--deep);color:#fff;border-radius:12px;text-align:center;padding:7px 0 8px;font-size:13px;line-height:1.25}.ev time b{display:block;font-size:25px;line-height:1.1}
+.ev strong,.do strong{font-size:17px;line-height:1.35}.ev p,.do p{font-size:15px}.ev em,.do em{font-style:normal;font-size:14px;font-weight:600;color:var(--link)}.ev .tt{color:var(--dim)}
+.do{grid-template-columns:minmax(0,1fr) auto;align-items:center}.do p{grid-column:1}.do em{grid-column:1;color:var(--dim)}.do .ds{color:light-dark(#a33a12,#ffb08f)}.do i{grid-column:2;grid-row:1/4;font-style:normal;font-weight:600;background:var(--deep);color:#fff;border-radius:22px;padding:10px 18px}
+.chip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip button{border:1px solid var(--line);border-radius:22px;padding:0 16px;font-weight:600;font-size:15px}.chip [aria-pressed=true]{background:var(--deep);color:#fff;border-color:transparent}
 .note{padding:20px 0 0}
 main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </style>
 <div class="w">
+<ul id="rk" class="num" aria-label="Waktu shalat hari ini"></ul>
+<nav id="menu" aria-label="Menu beranda">
+<button data-t="quran"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.7-5-2-9-2v14c4 0 7 .3 9 2 2-1.7 5-2 9-2V4c-4 0-7 .3-9 2zM12 6v14"/></svg>Al-Qur'an</button>
+<button data-t="shalat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>Jadwal</button>
+<button data-t="event"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4M9 15.500l2 2 4-4"/></svg>Event</button>
+<button data-t="donasi"><svg viewBox="0 0 24 24"><path d="M12 12.500C8.500 10 7 8.300 7 6.300A2.600 2.600 0 0 1 12 5.200a2.600 2.600 0 0 1 5 1.100c0 2-1.500 3.700-5 6.200zM3 15h3.500c2 0 3 1.500 5 1.500H14a1.500 1.500 0 0 1 0 3h-3M14.500 17.500l4.500-2c1.700-.7 2.700 1 1.500 2L15 21H9l-3-1.500H3"/></svg>Donasi</button>
+</nav>
+<button class="go" id="lanjut"></button>
+<section id="bev"></section><section id="bdo"></section>
+</div></main>
+
+<main id="shalat" hidden><div class="w hlm"><h1>Jadwal shalat</h1><p class="dim" id="jk"></p>
 <div class="day"><button id="prev" aria-label="Hari sebelumnya">‹</button><h2 id="tgl"></h2><button id="nxt" aria-label="Hari berikutnya">›</button></div>
 <ul id="jad" class="num"></ul>
 <div class="nt"><label for="nt">Notifikasi waktu shalat<input id="nt" type="checkbox"></label><p class="sm dim" id="nts" role="status"></p><button id="coba" hidden>Coba notifikasi, muncul dalam 10 detik</button></div>
-<button class="go" id="lanjut"></button>
 <p class="sm dim note" id="kib"></p>
 <p class="sm dim" style="padding-top:8px">Hitungan mengikuti kriteria Kemenag: Subuh 20°, Isya 18°, ihtiyat 2 menit. Versi uji, jadi cocokkan dengan jadwal resmi di kotamu. Tanggal hijriah adalah perkiraan.</p>
+</div></main>
+
+<main id="event" hidden><div class="w hlm"><button class="bk">‹ Beranda</button><h1>Event</h1><div id="lev"></div>
+<p class="sm dim note">Pendaftaran dan pembayaran dilakukan di situs penyelenggara.</p></div></main>
+
+<main id="donasi" hidden><div class="w hlm"><button class="bk">‹ Beranda</button><h1>Donasi</h1><div class="chip" id="chip"></div><div id="ldo"></div>
+<p class="sm dim note">Donasi dibuka dan diproses di insandermawan.id, situs LAZNAS Yakesma Riau. Izin lembaga amil zakat nasional: SK Menteri Agama Nomor 822 Tahun 2023. Aplikasi ini tidak menerima atau menyimpan uang donasi.</p>
 </div></main>
 
 <main id="quran" hidden>
@@ -108,7 +134,7 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:3}
 #nav button{flex:1;max-width:240px;height:60px;display:grid;place-content:center;justify-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--dim)}#nav [aria-current=page]{color:var(--link)}#nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<nav id="nav" aria-label="Menu utama"><button data-t="shalat"><svg viewBox="0 0 24 24"><path d="M4 21V12c0-4 5-5 8-9 3 4 8 5 8 9v9zM9.5 21v-4a2.5 2.5 0 0 1 5 0v4"/></svg>Shalat</button><button data-t="quran"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.700-5-2-9-2v14c4 0 7 .3 9 2 2-1.700 5-2 9-2V4c-4 0-7 .3-9 2zM12 6v14"/></svg>Al-Qur'an</button></nav>
+<nav id="nav" aria-label="Menu utama"><button data-t="beranda"><svg viewBox="0 0 24 24"><path d="M3.500 11 12 4l8.500 7M6 9.500V20h12V9.500M10 20v-5h4v5"/></svg>Beranda</button><button data-t="shalat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>Shalat</button><button data-t="quran"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.700-5-2-9-2v14c4 0 7 .3 9 2 2-1.700 5-2 9-2V4c-4 0-7 .3-9 2zM12 6v14"/></svg>Al-Qur'an</button></nav>
 
 <script src="adhan.js"></script>
 <script>
@@ -167,6 +193,7 @@ function jadwal(){
   $('tgl').textContent=(off?'':'Hari ini, ')+fmt(off?{weekday:'long',day:'numeric',month:'long',year:'numeric'}:{weekday:'long',day:'numeric',month:'long'});
   try{const h=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(waktu(0).d),g=k=>parseInt(h.find(p=>p.type==k).value);
   $('hij').textContent=g('day')+' '+['Muharam','Safar','Rabiulawal','Rabiulakhir','Jumadilawal','Jumadilakhir','Rajab','Syakban','Ramadan','Syawal','Zulkaidah','Zulhijah'][g('month')-1]+' '+g('year')+' H'}catch{}
+  const h0=off?waktu(0):w;$('rk').innerHTML=W5.map(([k,l])=>`<li class="${!nx.o&&nx.k==k?'on':''}">${l}<b>${jam(h0[k])}</b></li>`).join('');$('jk').textContent=c.n;
   $('jad').innerHTML=NM.map(([k,l])=>`<li class="${k=='imsak'||k=='sunrise'?'mi':''}${nx.o==off&&nx.k==k?' on':''}"><span>${l}</span><span class="jm"><b>${jam(w[k])}</b>${st.nt&&k!='imsak'&&k!='sunrise'?`<button class="bel" data-k="${k}" aria-pressed="${!st.diam.includes(k)}" aria-label="Notifikasi ${l}"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4${st.diam.includes(k)?'M3 3l18 18':''}"/></svg></button>`:''}</span></li>`).join('');
   $('kib').textContent=`Arah kiblat dari ${c.n}: ${Math.round(adhan.Qibla(new adhan.Coordinates(c.la,c.lo)))}° dari utara sejati, searah jarum jam.`;
   busur();
@@ -274,15 +301,35 @@ $('lt').onclick=()=>{const i=ada(pils,pil);i>=0?st.tanda.splice(i,1):st.tanda.un
 $('md').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.v;save();const l=st.last||{s:cur,a:1};buka(l.s,l.a)};
 let tm=0;
 addEventListener('scroll',()=>{if(tab!='baca'||!Q||tm||st.mode=='mushaf')return;tm=setTimeout(()=>{tm=0;if(tab!='baca')return;const batas=document.querySelector('.bar').offsetHeight+(st.mode=='alir'?st.fs*2.2+18:52);for(const e of $('isi').querySelectorAll('.ay,.ya'))if(e.getBoundingClientRect().bottom>batas){const a=+e.dataset.a;if(st.last&&st.last.s==cur&&st.last.a==a)return;st.last={s:cur,a};save();return}},350)},{passive:true});
+// ---- event dan donasi: isinya di konten.json
+let K=null,jn='';
+ambil('konten.json').then(j=>{K=j;isiKonten()}).catch(()=>{K={event:[],donasi:[]};isiKonten()});
+const aman=u=>/^https:\/\//.test(u)?esc(u):'#',tg=(d,o)=>new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',...o}).format(new Date(d));
+function kartuEv(e){
+  const n=Date.now(),b=+new Date(e.buka),t=+new Date(e.tutup),lama=+new Date(e.selesai)-new Date(e.mulai)>864e5,s=n<b?'Pendaftaran dibuka '+tg(b,{day:'numeric',month:'long'}):n<=t?'Pendaftaran dibuka sampai '+tg(t,{day:'numeric',month:'long'}):'Pendaftaran ditutup';
+  return`<a class="ev" href="${aman(e.url)}" target="_blank" rel="noopener"><time datetime="${esc(e.mulai)}"><b>${tg(e.mulai,{day:'numeric'})}</b>${tg(e.mulai,{month:'short'})}</time><strong>${esc(e.judul)}</strong><p class="dim">${esc(e.tempat)}${lama?', sampai '+tg(e.selesai,{day:'numeric',month:'long'}):''}</p><p>${esc(e.isi)}</p><em class="${n>t?'tt':''}">${s}</em></a>`}
+const kartuDo=d=>`<a class="do" href="${aman(d.url)}" target="_blank" rel="noopener"><strong>${esc(d.judul)}</strong><p class="dim">${esc(d.isi)}</p><em class="${d.mendesak?'ds':''}">${esc(d.jenis)}${d.berakhir?', sampai '+tg(d.berakhir,{day:'numeric',month:'long'}):''}</em><i>Donasi</i></a>`;
+function isiKonten(){
+  if(!K)return;const n=Date.now(),E=K.event.filter(e=>new Date(e.selesai)>n).sort((a,b)=>new Date(a.mulai)-new Date(b.mulai)),D=K.donasi.filter(d=>!d.berakhir||new Date(d.berakhir)>n);
+  $('bev').innerHTML=E.length?`<div class="jd"><h2>Event terdekat</h2><button data-t="event">Semua</button></div>${E.slice(0,2).map(kartuEv).join('')}`:'';
+  $('bdo').innerHTML=D.length?`<div class="jd"><h2>Donasi Yakesma</h2><button data-t="donasi">Semua</button></div>${D.slice(0,3).map(kartuDo).join('')}`:'';
+  $('lev').innerHTML=E.map(kartuEv).join('')||'<p class="empty">Belum ada event. Cek lagi nanti.</p>';
+  const J=[...new Set(D.map(d=>d.jenis))];if(!J.includes(jn))jn='';
+  $('chip').innerHTML=['',...J].map(j=>`<button data-j="${esc(j)}" aria-pressed="${j==jn}">${esc(j)||'Semua'}</button>`).join('');
+  $('ldo').innerHTML=D.filter(d=>!jn||d.jenis==jn).map(kartuDo).join('')||'<p class="empty">Belum ada program. Cek lagi nanti.</p>';
+}
 // ---- navigasi
-let tab='shalat',asal='quran';
+let tab='beranda',asal='quran';
 function tampil(t){
   if(t=='baca'&&tab!='baca')asal=tab;tab=t;
-  for(const i of['shalat','quran','baca'])$(i).hidden=i!=t;$('nav').hidden=t=='baca';
-  document.querySelectorAll('#nav button').forEach(b=>b.dataset.t==t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  if(t=='quran')daftar();if(t=='shalat')lanjut();
+  for(const i of['beranda','shalat','quran','event','donasi','baca'])$(i).hidden=i!=t;$('nav').hidden=t=='baca';
+  document.querySelectorAll('#nav button').forEach(b=>b.dataset.t==(t=='event'||t=='donasi'?'beranda':t)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(t=='quran')daftar();if(t=='beranda')lanjut();if(t=='beranda'||t=='event'||t=='donasi')isiKonten();
 }
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b){tampil(b.dataset.t);scrollTo(0,0)}};
+const ke=e=>{const b=e.target.closest('[data-t]');if(b){tampil(b.dataset.t);scrollTo(0,0)}};$('menu').onclick=$('bev').onclick=$('bdo').onclick=ke;
+document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>{tampil('beranda');scrollTo(0,0)});
+$('chip').onclick=e=>{const b=e.target.closest('button');if(b){jn=b.dataset.j;isiKonten()}};
 $('back').onclick=()=>{tutup();tampil(asal);scrollTo(0,ys)};
 $('list').onclick=e=>{if(e.target.closest('#lagi')){lim+=40;daftar();return}const w=e.target.closest('[data-h]');if(w){st.mode='mushaf';return buka(1,1,+w.dataset.h)}const b=e.target.closest('[data-s]');if(b){const s=+b.dataset.s,a=+b.dataset.a,sorot=st.mode!='ayat'&&($('cari').value.trim()||mode=='tanda')&&!b.querySelector('.ar');buka(s,a).then(()=>{if(sorot&&Q&&cur==s&&tab=='baca')lembar(a)})}};
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;daftar()}};
@@ -314,7 +361,7 @@ $('kota').onchange=async e=>{
   else{$('kota').value=st.kota;$('hij').textContent='Lokasi tidak didapat. Izinkan di Pengaturan iPhone, atau pilih kota.'}
 };
 $('prev').onclick=()=>{off--;jadwal()};$('nxt').onclick=()=>{off++;jadwal()};
-gaya();tampil('shalat');tick();setInterval(tick,1000);setInterval(busur,60000);
+gaya();tampil('beranda');tick();setInterval(tick,1000);setInterval(busur,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){setGps();nx=null;tick();pasang()}});
 pasang();
 }
