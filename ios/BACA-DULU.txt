@@ -1,0 +1,26 @@
+MEMASANG QURAN SHALAT DI IPHONE (gratis, tanpa daftar Apple Developer)
+
+1. Pasang Xcode dari Mac App Store, buka sekali, dan biarkan komponen iOS terunduh.
+2. Klik dua kali QuranShalat.xcodeproj.
+3. Xcode > Settings > Accounts: tambahkan Apple Account kamu.
+4. Klik proyek QuranShalat di kiri > target QuranShalat > Signing & Capabilities.
+   Pada Team, pilih namamu (Personal Team).
+   Kalau Bundle Identifier ditolak, ganti ujungnya, misalnya id.quranshalat.uji123.
+5. Sambungkan iPhone dengan kabel, buka kuncinya, lalu tekan Trust / Percayai.
+6. Di iPhone: Pengaturan > Privasi & Keamanan > Mode Pengembang > aktifkan, iPhone akan mulai ulang.
+7. Di atas jendela Xcode pilih iPhone kamu, lalu tekan tombol Run (segitiga).
+8. Kalau iPhone menolak membuka aplikasi: Pengaturan > Umum > VPN & Manajemen Perangkat >
+   pilih Apple Account kamu > Percayai.
+
+Dengan akun gratis, aplikasi berhenti terbuka setelah 7 hari. Ulangi langkah 7 untuk memperpanjang.
+
+ISI FOLDER
+App/QuranShalatApp.swift  bagian iPhone: notifikasi dan lokasi
+www/                      tampilan aplikasi, teks Al-Qur'an, hitungan jadwal
+
+SUMBER
+Teks Arab dan susunan 604 halaman: KFGQPC, rilis UthmanicHafs v3.0, lewat @quran.ws/text (CC BY 4.0). Jangan diubah isinya.
+Font Arab: KFGQPC HAFS v3.0, gratis dibagikan, tidak boleh dijual atau diubah.
+Terjemahan Kemenag: QuranEnc.com (lewat paket quran-json). Jangan diubah isinya.
+Hitungan waktu shalat: Adhan (MIT). Font tampilan: Plus Jakarta Sans (OFL).
+Versi uji: teks belum ditashih, jadwal perlu dicocokkan dengan jadwal resmi di kotamu.
