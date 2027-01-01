@@ -1,8 +1,5 @@
 {
-  "event": [
-    {"judul": "Fajr Run Januari", "mulai": "2027-01-03T06:00:00+07:00", "selesai": "2027-01-03T12:00:00+07:00", "buka": "2026-12-17T10:06:00+07:00", "tutup": "2026-12-23T22:59:00+07:00", "tempat": "Masjid Agung Arrahman", "isi": "Lari pagi 5K bersama, mulai pukul 06.00 WIB.", "url": "https://jelatix.com/event/fajrrun-jan"},
-    {"judul": "Talawang Mandau Virtual Run", "mulai": "2027-01-05T00:00:00+07:00", "selesai": "2027-04-14T23:59:00+07:00", "buka": "2027-01-01T00:01:00+07:00", "tutup": "2027-01-28T23:59:00+07:00", "tempat": "Di mana saja, seluruh Indonesia", "isi": "Kumpulkan 100 km dalam 100 hari, boleh dicicil. Mulai Rp159.000.", "url": "https://larivirtual.com/event/talawang-mandau"}
-  ],
+  "kajian": [],
   "donasi": [
     {"judul": "Banjir Kuansing", "jenis": "Sedekah", "mendesak": true, "berakhir": "2027-01-05T23:59:00+07:00", "isi": "Bantuan makanan dan respons darurat untuk warga terdampak banjir di Kuantan Singingi.", "url": "https://insandermawan.id/p/kuansing-terendam-banjir-kirim-bantuan-terbaikmu-sekarang"},
     {"judul": "Zakat Maal", "jenis": "Zakat", "isi": "Zakat 2,5% atas harta yang sudah mencapai nisab dan haul.", "url": "https://insandermawan.id/p/zakat-maal"},

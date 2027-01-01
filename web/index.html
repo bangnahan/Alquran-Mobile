@@ -51,8 +51,8 @@ h1,h2,p{margin:0}.w{max-width:680px;margin:auto;padding-inline:max(20px,env(safe
 #menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}#menu button{background:var(--soft);border-radius:16px;padding:14px 0 11px;display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:600}#menu svg{width:30px;height:30px;fill:none;stroke:var(--link);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .jd{display:flex;justify-content:space-between;align-items:center;margin-top:26px}.jd h2{font-size:20px}.jd button{color:var(--link);font-weight:600}
 .hlm{padding-top:calc(22px + env(safe-area-inset-top))}.hlm h1{font-size:32px;line-height:1.1}.bk{color:var(--link);font-weight:600;margin-top:-10px}
-.ev,.do{display:grid;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.ev{grid-template-columns:58px minmax(0,1fr)}.ev time{grid-row:span 4;align-self:start;background:var(--deep);color:#fff;border-radius:12px;text-align:center;padding:7px 0 8px;font-size:13px;line-height:1.25}.ev time b{display:block;font-size:25px;line-height:1.1}
-.ev strong,.do strong{font-size:17px;line-height:1.35}.ev p,.do p{font-size:15px}.ev em,.do em{font-style:normal;font-size:14px;font-weight:600;color:var(--link)}.ev .tt{color:var(--dim)}
+.ev,.do{display:grid;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.ev{grid-template-columns:58px minmax(0,1fr)}.ev time{grid-row:span 6;align-self:start;background:var(--deep);color:#fff;border-radius:12px;text-align:center;padding:7px 0 8px;font-size:13px;line-height:1.25}.ev time b{display:block;font-size:25px;line-height:1.1}
+.ev strong,.do strong{font-size:17px;line-height:1.35}.ev p,.do p{font-size:15px}.ev em,.do em{font-style:normal;font-size:14px;font-weight:600;color:var(--link)}.ev .ak{display:flex;gap:20px}.ev .ak a{color:var(--link);font-weight:600;font-size:15px;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .do{grid-template-columns:minmax(0,1fr) auto;align-items:center}.do p{grid-column:1}.do em{grid-column:1;color:var(--dim)}.do .ds{color:light-dark(#a33a12,#ffb08f)}.do i{grid-column:2;grid-row:1/4;font-style:normal;font-weight:600;background:var(--deep);color:#fff;border-radius:22px;padding:10px 18px}
 .chip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip button{border:1px solid var(--line);border-radius:22px;padding:0 16px;font-weight:600;font-size:15px}.chip [aria-pressed=true]{background:var(--deep);color:#fff;border-color:transparent}
 .note{padding:20px 0 0}
@@ -78,8 +78,8 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <p class="sm dim" style="padding-top:8px">Hitungan mengikuti kriteria Kemenag: Subuh 20°, Isya 18°, ihtiyat 2 menit. Versi uji, jadi cocokkan dengan jadwal resmi di kotamu. Tanggal hijriah adalah perkiraan.</p>
 </div></main>
 
-<main id="event" hidden><div class="w hlm"><button class="bk">‹ Beranda</button><h1>Event</h1><div id="lev"></div>
-<p class="sm dim note">Pendaftaran dan pembayaran dilakukan di situs penyelenggara.</p></div></main>
+<main id="event" hidden><div class="w hlm"><button class="bk">‹ Beranda</button><h1>Event kajian</h1><div class="chip" id="ckt"></div><div id="lev"></div>
+<p class="sm dim note">Jadwal bisa berubah. Pastikan ke pengurus masjid sebelum berangkat.</p></div></main>
 
 <main id="donasi" hidden><div class="w hlm"><button class="bk">‹ Beranda</button><h1>Donasi</h1><div class="chip" id="chip"></div><div id="ldo"></div>
 <p class="sm dim note">Donasi dibuka dan diproses di insandermawan.id, situs LAZNAS Yakesma Riau. Izin lembaga amil zakat nasional: SK Menteri Agama Nomor 822 Tahun 2023. Aplikasi ini tidak menerima atau menyimpan uang donasi.</p>
@@ -301,18 +301,32 @@ $('md').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.da
 let tm=0;
 addEventListener('scroll',()=>{if(tab!='baca'||!Q||tm||st.mode=='mushaf')return;tm=setTimeout(()=>{tm=0;if(tab!='baca')return;const batas=document.querySelector('.bar').offsetHeight+(st.mode=='alir'?st.fs*2.2+18:52);for(const e of $('isi').querySelectorAll('.ay,.ya'))if(e.getBoundingClientRect().bottom>batas){const a=+e.dataset.a;if(st.last&&st.last.s==cur&&st.last.a==a)return;st.last={s:cur,a};save();return}},350)},{passive:true});
 // ---- event dan donasi: isinya di konten.json
-let K=null,jn='';
-ambil('konten.json').then(j=>{K=j;isiKonten()}).catch(()=>{K={event:[],donasi:[]};isiKonten()});
+let K=null,jn='',kt='';
+ambil('konten.json').then(j=>{K=j;isiKonten()}).catch(()=>{K={kajian:[],donasi:[]};isiKonten()});
 const aman=u=>/^https:\/\//.test(u)?esc(u):'#',tg=(d,o)=>new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',...o}).format(new Date(d));
-function kartuEv(e){
-  const n=Date.now(),b=+new Date(e.buka),t=+new Date(e.tutup),lama=+new Date(e.selesai)-new Date(e.mulai)>864e5,s=n<b?'Pendaftaran dibuka '+tg(b,{day:'numeric',month:'long'}):n<=t?'Pendaftaran dibuka sampai '+tg(t,{day:'numeric',month:'long'}):'Pendaftaran ditutup';
-  return`<a class="ev" href="${aman(e.url)}" target="_blank" rel="noopener"><time datetime="${esc(e.mulai)}"><b>${tg(e.mulai,{day:'numeric'})}</b>${tg(e.mulai,{month:'short'})}</time><strong>${esc(e.judul)}</strong><p class="dim">${esc(e.tempat)}${lama?', sampai '+tg(e.selesai,{day:'numeric',month:'long'}):''}</p><p>${esc(e.isi)}</p><em class="${n>t?'tt':''}">${s}</em></a>`}
+// kajian: sekali ("mulai") atau rutin ("rutin": hari 0=Ahad..6=Sabtu, jam, dan pekan ke berapa bila tidak tiap pekan)
+const ZT={WIB:7,WITA:8,WIT:9},HR=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+function berikut(e){
+  const n=Date.now(),z=ZT[e.zona]||7,lama=(e.menit||90)*6e4;
+  if(!e.rutin){const t=+new Date(e.mulai);return t+lama>n?t:0}
+  const{hari,jam,pekan}=e.rutin,[H,M]=jam.split(':').map(Number),L=new Date(n+z*36e5);
+  for(let i=0;i<63;i++){const d=new Date(Date.UTC(L.getUTCFullYear(),L.getUTCMonth(),L.getUTCDate()+i,H,M)),t=+d-z*36e5;
+    if(d.getUTCDay()==hari&&(!pekan||pekan.includes(Math.ceil(d.getUTCDate()/7)))&&t+lama>n)return!e.sampai||t<=+new Date(e.sampai)?t:0}
+  return 0}
+function kartuEv({e,t}){
+  const zn=ZT[e.zona]?e.zona:'WIB',d=new Date(t+ZT[zn]*36e5),f=o=>new Intl.DateTimeFormat('id-ID',{timeZone:'UTC',...o}).format(d),H=x=>Math.floor((x+ZT[zn]*36e5)/864e5),b=H(t)-H(Date.now());
+  const jam=e.waktu||'pukul '+d.toISOString().slice(11,16)+' '+zn,hari=b==0?'Hari ini':b==1?'Besok':HR[d.getUTCDay()],r=e.rutin?(e.rutin.pekan?`Rutin ${HR[e.rutin.hari]} pekan ke-${e.rutin.pekan.join(' dan ')}`:`Rutin tiap ${HR[e.rutin.hari]}`):'';
+  const peta=e.peta||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([e.masjid,e.alamat,e.kota].filter(Boolean).join(', '));
+  const wa='https://wa.me/?text='+encodeURIComponent([e.judul,e.ustadz,`${HR[d.getUTCDay()]}, ${f({day:'numeric',month:'long',year:'numeric'})}, ${jam}`,[e.masjid,e.alamat,e.kota].filter(Boolean).join(', '),peta].filter(Boolean).join('\n'));
+  return`<article class="ev"><time><b>${d.getUTCDate()}</b>${f({month:'short'})}</time><strong>${esc(e.judul)}</strong>${e.ustadz?`<p>${esc(e.ustadz)}</p>`:''}<em>${hari}, ${esc(jam)}</em><p class="dim">${esc([e.masjid,e.alamat,e.kota].filter(Boolean).join(', '))}</p>${r||e.untuk?`<p class="dim">${esc([r,e.untuk].filter(Boolean).join('. '))}</p>`:''}<div class="ak"><a href="${aman(peta)}" target="_blank" rel="noopener">Petunjuk arah</a><a href="${aman(wa)}" target="_blank" rel="noopener">Bagikan</a></div></article>`}
 const kartuDo=d=>`<a class="do" href="${aman(d.url)}" target="_blank" rel="noopener"><strong>${esc(d.judul)}</strong><p class="dim">${esc(d.isi)}</p><em class="${d.mendesak?'ds':''}">${esc(d.jenis)}${d.berakhir?', sampai '+tg(d.berakhir,{day:'numeric',month:'long'}):''}</em><i>Donasi</i></a>`;
 function isiKonten(){
-  if(!K)return;const n=Date.now(),E=K.event.filter(e=>new Date(e.selesai)>n).sort((a,b)=>new Date(a.mulai)-new Date(b.mulai)),D=K.donasi.filter(d=>!d.berakhir||new Date(d.berakhir)>n);
-  $('bev').innerHTML=E.length?`<div class="jd"><h2>Event terdekat</h2><button data-t="event">Semua</button></div>${E.slice(0,2).map(kartuEv).join('')}`:'';
+  if(!K)return;const n=Date.now(),E=(K.kajian||[]).map(e=>({e,t:berikut(e)})).filter(x=>x.t).sort((a,b)=>a.t-b.t),D=K.donasi.filter(d=>!d.berakhir||new Date(d.berakhir)>n);
+  $('bev').innerHTML=`<div class="jd"><h2>Kajian terdekat</h2>${E.length>2?'<button data-t="event">Semua</button>':''}</div>${E.slice(0,2).map(kartuEv).join('')||'<p class="dim" style="padding:8px 0 4px">Belum ada jadwal kajian.</p>'}`;
   $('bdo').innerHTML=D.length?`<div class="jd"><h2>Donasi Yakesma</h2><button data-t="donasi">Semua</button></div>${D.slice(0,3).map(kartuDo).join('')}`:'';
-  $('lev').innerHTML=E.map(kartuEv).join('')||'<p class="empty">Belum ada event. Cek lagi nanti.</p>';
+  const T=[...new Set(E.map(x=>x.e.kota).filter(Boolean))].sort();if(!T.includes(kt))kt='';
+  $('ckt').innerHTML=T.length>1?['',...T].map(j=>`<button data-j="${esc(j)}" aria-pressed="${j==kt}">${esc(j)||'Semua kota'}</button>`).join(''):'';
+  $('lev').innerHTML=E.filter(x=>!kt||x.e.kota==kt).map(kartuEv).join('')||'<p class="empty">Belum ada jadwal kajian. Cek lagi nanti.</p>';
   const J=[...new Set(D.map(d=>d.jenis))];if(!J.includes(jn))jn='';
   $('chip').innerHTML=['',...J].map(j=>`<button data-j="${esc(j)}" aria-pressed="${j==jn}">${esc(j)||'Semua'}</button>`).join('');
   $('ldo').innerHTML=D.filter(d=>!jn||d.jenis==jn).map(kartuDo).join('')||'<p class="empty">Belum ada program. Cek lagi nanti.</p>';
@@ -328,6 +342,7 @@ function tampil(t){
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b){tampil(b.dataset.t);scrollTo(0,0)}};
 const ke=e=>{const b=e.target.closest('[data-t]');if(b){tampil(b.dataset.t);scrollTo(0,0)}};$('menu').onclick=$('bev').onclick=$('bdo').onclick=ke;
 document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>{tampil('beranda');scrollTo(0,0)});
+$('ckt').onclick=e=>{const b=e.target.closest('button');if(b){kt=b.dataset.j;isiKonten()}};
 $('chip').onclick=e=>{const b=e.target.closest('button');if(b){jn=b.dataset.j;isiKonten()}};
 $('back').onclick=()=>{tutup();tampil(asal);scrollTo(0,ys)};
 $('list').onclick=e=>{if(e.target.closest('#lagi')){lim+=40;daftar();return}const w=e.target.closest('[data-h]');if(w){st.mode='mushaf';return buka(1,1,+w.dataset.h)}const b=e.target.closest('[data-s]');if(b){const s=+b.dataset.s,a=+b.dataset.a,sorot=st.mode!='ayat'&&($('cari').value.trim()||mode=='tanda')&&!b.querySelector('.ar');buka(s,a).then(()=>{if(sorot&&Q&&cur==s&&tab=='baca')lembar(a)})}};

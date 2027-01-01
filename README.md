@@ -25,11 +25,23 @@ Ubah tampilan di `web/`, lalu jalankan `python3 alat/perbarui.py`. Skrip ini men
 
 Mencoba versi web: `python3 -m http.server -d web 8000`, lalu buka http://localhost:8000.
 
-## Mengubah event dan donasi
+## Mengubah kajian dan donasi
 
-Isinya ada di `web/konten.json`. Event hilang sendiri setelah `selesai`, program donasi hilang setelah `berakhir` (boleh dikosongkan), dan status pendaftaran mengikuti `buka` dan `tutup`. Waktu memakai format `2027-01-28T23:59:00+07:00`. Setelah mengubahnya, jalankan `python3 alat/perbarui.py`.
+Isinya ada di `web/konten.json`. Setelah mengubahnya, jalankan `python3 alat/perbarui.py`.
 
-Aplikasi hanya menautkan ke situs penyelenggara dan insandermawan.id, tidak memproses pembayaran.
+Contoh kajian sekali dan kajian rutin (data contoh):
+
+```json
+{"judul": "Tafsir Surah Al-Kahf", "ustadz": "Ust. Fulan", "masjid": "Masjid Contoh", "alamat": "Jl. Contoh No. 1", "kota": "Pekanbaru", "mulai": "2027-01-09T18:30:00+07:00", "waktu": "Ba'da Magrib", "untuk": "Umum"}
+{"judul": "Kajian fikih", "ustadz": "Ust. Fulan", "masjid": "Masjid Contoh", "kota": "Pekanbaru", "rutin": {"hari": 6, "jam": "05:15", "pekan": [1, 3]}}
+```
+
+- `hari`: 0 Ahad, 1 Senin, sampai 6 Sabtu. `pekan` dikosongkan kalau tiap pekan.
+- Boleh dikosongkan: `ustadz`, `alamat`, `waktu`, `untuk`, `peta` (tautan Google Maps), `menit` (lama acara, bawaan 90), `zona` (WIB, WITA, WIT), dan `sampai` (batas kajian rutin).
+- Kajian sekali hilang sendiri setelah selesai. Kajian rutin maju ke tanggal berikutnya.
+- Program donasi hilang setelah `berakhir`.
+
+Aplikasi hanya menautkan ke insandermawan.id, tidak memproses pembayaran.
 
 ## Memasang di server sendiri dengan Cloudflare Tunnel
 
