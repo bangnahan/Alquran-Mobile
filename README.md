@@ -1,6 +1,6 @@
 # Alquran Mobile
 
-Aplikasi baca Al-Qur'an dan jadwal shalat. Gratis, tanpa iklan, dan versi iPhone-nya bisa dipakai tanpa internet.
+Aplikasi baca Al-Qur'an dan jadwal shalat. Gratis, tanpa iklan, dan bisa dipakai tanpa internet setelah dibuka sekali.
 
 ## Fitur
 
@@ -8,7 +8,9 @@ Aplikasi baca Al-Qur'an dan jadwal shalat. Gratis, tanpa iklan, dan versi iPhone
 - Pencarian surah, nomor ayat, halaman, dan kata terjemahan
 - Tanda ayat dan lanjut dari bacaan terakhir
 - Jadwal shalat (Subuh 20°, Isya 18°, ihtiyat 2 menit), hitung mundur, dan arah kiblat
-- Khusus iPhone: notifikasi waktu shalat dan lokasi GPS
+- Lokasi otomatis dari GPS
+- Bisa dipasang di layar utama HP (PWA) dan dibaca offline
+- Khusus proyek iPhone: notifikasi waktu shalat
 
 ## Isi repo
 
@@ -16,11 +18,37 @@ Aplikasi baca Al-Qur'an dan jadwal shalat. Gratis, tanpa iklan, dan versi iPhone
 |---|---|
 | `web/` | Versi web, sumber utama tampilan |
 | `ios/` | Proyek Xcode, cara memasang ada di `ios/BACA-DULU.txt` |
-| `alat/` | `web_ke_ios.py`, menyalin perubahan `web/` ke `ios/www/` |
+| `server/`, `docker-compose.yml` | Menjalankan versi web di server sendiri |
+| `alat/` | `perbarui.py`, dijalankan setiap selesai mengubah `web/` |
 
-Ubah tampilan di `web/`, lalu jalankan `python3 alat/web_ke_ios.py`. Jangan mengubah `ios/www/index.html` langsung karena akan tertimpa.
+Ubah tampilan di `web/`, lalu jalankan `python3 alat/perbarui.py`. Skrip ini menyalin perubahan ke iPhone dan menaikkan versi simpanan offline, supaya HP pengguna mengambil versi baru. Jangan mengubah `ios/www/index.html` langsung karena akan tertimpa.
 
 Mencoba versi web: `python3 -m http.server -d web 8000`, lalu buka http://localhost:8000.
+
+## Memasang di server sendiri dengan Cloudflare Tunnel
+
+Butuh Docker dengan Compose.
+
+```
+git clone https://github.com/bangnahan/Alquran-Mobile.git
+cd Alquran-Mobile
+docker compose up -d
+curl -I http://localhost:8088
+```
+
+Lalu di dashboard Cloudflare, tambahkan public hostname pada tunnel dan isi Service sesuai letak `cloudflared`:
+
+| `cloudflared` berjalan di | Service |
+|---|---|
+| Langsung di server (systemd) | `http://localhost:8088` |
+| Kontainer Docker lain | `http://web:80`, setelah `docker network connect alquran_default NAMA_KONTAINER` |
+| Belum ada tunnel | `http://web:80`. Isi `TUNNEL_TOKEN` di `.env` (salin dari `.env.example`), lalu `docker compose --profile tunnel up -d` |
+
+Port 8088 hanya terbuka untuk server itu sendiri. Kalau bentrok, ganti `PORT` di `.env`.
+
+Memperbarui: `git pull`. Kalau `server/nginx.conf` atau `docker-compose.yml` ikut berubah, jalankan `docker compose up -d --force-recreate`.
+
+Situs diberi tanda `noindex` supaya belum muncul di Google. Hapus barisnya di `server/nginx.conf` setelah teks ditashih.
 
 ## Status
 

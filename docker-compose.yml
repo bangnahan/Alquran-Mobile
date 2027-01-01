@@ -1,0 +1,21 @@
+name: alquran
+services:
+  web:
+    image: nginx:1-alpine
+    restart: unless-stopped
+    ports:
+      # Hanya bisa dibuka dari mini PC ini. Dari luar lewat Cloudflare Tunnel.
+      - "127.0.0.1:${PORT:-8088}:80"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+      - ./server/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+  # Hanya jalan dengan: docker compose --profile tunnel up -d
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on: [web]

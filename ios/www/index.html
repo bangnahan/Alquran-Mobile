@@ -4,7 +4,7 @@
 <meta name="description" content="Aplikasi Al-Qur'an 30 juz dengan terjemahan Indonesia dan jadwal shalat untuk kota-kota di Indonesia. Pengguna membaca per surah atau juz, mencari ayat, menandai bacaan, dan melihat hitung mundur ke waktu shalat berikutnya. Tampilan hijau tua dengan lengkung matahari. Prototipe aplikasi HP, Quran reader and prayer times app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-@font-face{font-family:"Plus Jakarta Sans";src:url(jakarta.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Plus Jakarta Sans";src:url(jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Arab;src:url(hafs.ttf) format("truetype");font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a1713);--ink:light-dark(#10211b,#e9f1ec);--dim:light-dark(#566b62,#9db3a8);--line:light-dark(#dfe8e3,#20342c);--deep:light-dark(#0c4634,#0d3a2c);--link:light-dark(#0c5a41,#7fd3b0);--soft:light-dark(#edf5f0,#12261f);--sun:#ffd257}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -130,7 +130,7 @@ const GPS='Lokasi saya',setGps=()=>{if(st.gps)C[GPS]={n:GPS,la:st.gps.la,lo:st.g
 if(!C[st.kota])st.kota='Jakarta';
 // ---- jembatan ke fitur iPhone (App/QuranShalatApp.swift)
 const tunggu={};let no=0;window.hpJawab=(n,d)=>{tunggu[n]&&tunggu[n](d);delete tunggu[n]};
-const hp=(aksi,data={})=>new Promise(ok=>{const n=++no;tunggu[n]=ok;webkit.messageHandlers.hp.postMessage({...data,nomor:n,aksi})});
+const hp=(aksi,data={})=>new Promise(ok=>{const n=++no;tunggu[n]=ok;webkit.messageHandlers.hp.postMessage({...data,nomor:n,aksi})}),ambilLokasi=()=>hp('lokasi');
 const save=()=>{try{localStorage.setItem('qs',JSON.stringify(st))}catch{}};
 // ---- jadwal shalat
 const NM=[['imsak','Imsak'],['fajr','Subuh'],['sunrise','Terbit'],['dhuhr','Zuhur'],['asr','Asar'],['maghrib','Magrib'],['isha','Isya']];
@@ -294,12 +294,6 @@ const gaya=()=>{$('baca').style.setProperty('--fs',st.fs+'px');$('baca').classLi
 $('fs').value=st.fs;$('tr').checked=st.tr;$('fs').oninput=e=>{st.fs=+e.target.value;gaya();save()};$('tr').onchange=e=>{st.tr=e.target.checked;gaya();save()};
 $('kota').innerHTML=`<option>${GPS}</option>`+[7,8,9].map(z=>`<optgroup label="${ZN[z]}">${Object.values(C).filter(c=>c.z==z).map(c=>`<option>${c.n}</option>`).join('')}</optgroup>`).join('');
 $('kota').value=st.kota;const ganti=()=>{save();off=0;nx=null;tick();pasang()};
-$('kota').onchange=async e=>{
-  if(e.target.value!=GPS){st.kota=e.target.value;return ganti()}
-  $('hij').textContent='Mencari lokasi…';const d=await hp('lokasi');
-  if(d.ok){st.gps={la:d.la,lo:d.lo};setGps();st.kota=GPS;ganti()}
-  else{$('kota').value=st.kota;$('hij').textContent='Lokasi tidak didapat. Izinkan di Pengaturan iPhone.'}
-};
 // ---- notifikasi: 12 hari ke depan, dipasang ulang tiap aplikasi dibuka
 async function pasang(){
   $('nt').checked=st.nt;$('coba').hidden=!st.nt;
@@ -313,8 +307,15 @@ $('nt').onchange=async e=>{
   st.nt=e.target.checked;save();jadwal();pasang()};
 $('coba').onclick=async()=>{const d=await hp('tes',{judul:'Tes notifikasi',isi:'Notifikasi waktu shalat sudah berfungsi.'});$('nts').textContent=d.ok?'Kunci layar iPhone sekarang dan tunggu 10 detik.':'Tes gagal dipasang.'};
 $('jad').onclick=e=>{const b=e.target.closest('.bel');if(!b)return;const i=st.diam.indexOf(b.dataset.k);i<0?st.diam.push(b.dataset.k):st.diam.splice(i,1);save();jadwal();pasang()};
+$('kota').onchange=async e=>{
+  if(e.target.value!=GPS){st.kota=e.target.value;return ganti()}
+  $('hij').textContent='Mencari lokasi…';const d=await ambilLokasi();
+  if(d.ok){st.gps={la:d.la,lo:d.lo};setGps();st.kota=GPS;ganti()}
+  else{$('kota').value=st.kota;$('hij').textContent='Lokasi tidak didapat. Izinkan di Pengaturan iPhone, atau pilih kota.'}
+};
 $('prev').onclick=()=>{off--;jadwal()};$('nxt').onclick=()=>{off++;jadwal()};
 gaya();tampil('shalat');tick();setInterval(tick,1000);setInterval(busur,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){setGps();nx=null;tick();pasang()}});pasang();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){setGps();nx=null;tick();pasang()}});
+pasang();
 }
 </script></body></html>

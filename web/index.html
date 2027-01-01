@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Al-Qur'an dan shalat</title>
-<meta name="claude:search" content="Aplikasi Al-Qur'an 30 juz dengan terjemahan Indonesia dan jadwal shalat untuk kota-kota di Indonesia. Pengguna membaca per surah atau juz, mencari ayat, menandai bacaan, dan melihat hitung mundur ke waktu shalat berikutnya. Tampilan hijau tua dengan lengkung matahari. Prototipe aplikasi HP, Quran reader and prayer times app.">
+<meta name="description" content="Aplikasi Al-Qur'an 30 juz dengan terjemahan Indonesia dan jadwal shalat untuk kota-kota di Indonesia. Pengguna membaca per surah atau juz, mencari ayat, menandai bacaan, dan melihat hitung mundur ke waktu shalat berikutnya. Tampilan hijau tua dengan lengkung matahari. Prototipe aplikasi HP, Quran reader and prayer times app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#0c4634">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alquran">
 <style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Arab;src:url(hafs.ttf) format("truetype");font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a1713);--ink:light-dark(#10211b,#e9f1ec);--dim:light-dark(#566b62,#9db3a8);--line:light-dark(#dfe8e3,#20342c);--deep:light-dark(#0c4634,#0d3a2c);--link:light-dark(#0c5a41,#7fd3b0);--soft:light-dark(#edf5f0,#12261f);--sun:#ffd257}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,7 +21,8 @@ h1,h2,p{margin:0}.w{max-width:680px;margin:auto;padding-inline:max(20px,env(safe
 .dim{color:var(--dim)}.sm{font-size:14px}.ar{font-family:Arab,"Noto Naskh Arabic",serif;direction:rtl}
 .num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+#sb{position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--deep);z-index:5}
+</style></head><body><div id="sb"></div>
 
 <main id="shalat">
 <style>
@@ -49,6 +54,7 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <div class="day"><button id="prev" aria-label="Hari sebelumnya">‹</button><h2 id="tgl"></h2><button id="nxt" aria-label="Hari berikutnya">›</button></div>
 <ul id="jad" class="num"></ul>
 <button class="go" id="lanjut"></button>
+<button class="go" id="pasang" hidden><span><strong>Pasang di layar utama</strong><span class="sm dim" id="pst">Buka seperti aplikasi dan baca tanpa internet.</span></span><i id="psi">Pasang</i></button>
 <p class="sm dim note" id="kib"></p>
 <p class="sm dim" style="padding-top:8px">Hitungan mengikuti kriteria Kemenag: Subuh 20°, Isya 18°, ihtiyat 2 menit. Versi uji, jadi cocokkan dengan jadwal resmi di kotamu. Tanggal hijriah adalah perkiraan.</p>
 </div></main>
@@ -120,8 +126,10 @@ const JM=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,1
 const MD=new Set([2,3,4,5,8,9,13,22,24,33,47,48,49,55,57,58,59,60,61,62,63,64,65,66,76,98,99,110]);
 const JUZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 // ---- simpanan di HP ini
-const st=Object.assign({kota:'Jakarta',last:null,tanda:[],fs:32,tr:true,mode:'mushaf'},(()=>{try{return JSON.parse(localStorage.getItem('qs')||'{}')}catch{return{}}})());
+const st=Object.assign({kota:'Jakarta',last:null,gps:null,tanda:[],fs:32,tr:true,mode:'mushaf'},(()=>{try{return JSON.parse(localStorage.getItem('qs')||'{}')}catch{return{}}})());
+const GPS='Lokasi saya',setGps=()=>{if(st.gps)C[GPS]={n:GPS,la:st.gps.la,lo:st.gps.lo,z:-new Date().getTimezoneOffset()/60}};setGps();
 if(!C[st.kota])st.kota='Jakarta';
+const ambilLokasi=()=>new Promise(ok=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok({ok:true,la:p.coords.latitude,lo:p.coords.longitude}),()=>ok({ok:false}),{timeout:15000,maximumAge:6e5}):ok({ok:false}));
 const save=()=>{try{localStorage.setItem('qs',JSON.stringify(st))}catch{}};
 // ---- jadwal shalat
 const NM=[['imsak','Imsak'],['fajr','Subuh'],['sunrise','Terbit'],['dhuhr','Zuhur'],['asr','Asar'],['maghrib','Magrib'],['isha','Isya']];
@@ -152,7 +160,7 @@ function busur(){
    `<circle cx="${x(now)}" cy="${y(now)}" r="16" fill="#ffd257" opacity="${up?.25:.1}"/><circle cx="${x(now)}" cy="${y(now)}" r="8.500" fill="${up?'#ffd257':'#0c4634'}" stroke="#ffd257" stroke-width="2"/>`;
 }
 function jadwal(){
-  const c=C[st.kota],w=waktu(off),z=ZN[c.z];
+  const c=C[st.kota],w=waktu(off),z=ZN[c.z]||'';
   $('nx').textContent='Menuju '+nx.l;$('at').textContent=`${nx.l} pukul ${jam(nx.t)} ${z}${nx.o?', besok':''}`;
   const fmt=(o,l='id-ID')=>new Intl.DateTimeFormat(l,o).format(w.d);
   $('tgl').textContent=(off?'':'Hari ini, ')+fmt(off?{weekday:'long',day:'numeric',month:'long',year:'numeric'}:{weekday:'long',day:'numeric',month:'long'});
@@ -283,11 +291,22 @@ $('isi').onclick=e=>{const g=e.target.closest('[data-g]');if(g)return buka(+g.da
 $('aa').onclick=()=>{const o=$('opt');o.hidden=!o.hidden;$('aa').setAttribute('aria-expanded',!o.hidden)};
 const gaya=()=>{$('baca').style.setProperty('--fs',st.fs+'px');$('baca').classList.toggle('not',!st.tr);const M=st.mode=='mushaf';$('trl').hidden=st.mode!='ayat';$('khl').hidden=$('mus').hidden=$('kaki').hidden=!M;$('isi').hidden=M;$('fsl').hidden=M;document.querySelectorAll('#md button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==st.mode))};
 $('fs').value=st.fs;$('tr').checked=st.tr;$('fs').oninput=e=>{st.fs=+e.target.value;gaya();save()};$('tr').onchange=e=>{st.tr=e.target.checked;gaya();save()};
-$('kota').innerHTML=[7,8,9].map(z=>`<optgroup label="${ZN[z]}">${Object.values(C).filter(c=>c.z==z).map(c=>`<option>${c.n}</option>`).join('')}</optgroup>`).join('');
-$('kota').value=st.kota;$('kota').onchange=e=>{st.kota=e.target.value;save();off=0;nx=null;tick()};
+$('kota').innerHTML=`<option>${GPS}</option>`+[7,8,9].map(z=>`<optgroup label="${ZN[z]}">${Object.values(C).filter(c=>c.z==z).map(c=>`<option>${c.n}</option>`).join('')}</optgroup>`).join('');
+$('kota').value=st.kota;const ganti=()=>{save();off=0;nx=null;tick()};
+$('kota').onchange=async e=>{
+  if(e.target.value!=GPS){st.kota=e.target.value;return ganti()}
+  $('hij').textContent='Mencari lokasi…';const d=await ambilLokasi();
+  if(d.ok){st.gps={la:d.la,lo:d.lo};setGps();st.kota=GPS;ganti()}
+  else{$('kota').value=st.kota;$('hij').textContent='Lokasi tidak didapat. Izinkan akses lokasi, atau pilih kota.'}
+};
 $('prev').onclick=()=>{off--;jadwal()};$('nxt').onclick=()=>{off++;jadwal()};
 gaya();tampil('shalat');tick();setInterval(tick,1000);setInterval(busur,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){nx=null;tick()}});
-const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot){hot.snapshot(()=>({tab,s:cur,a:st.last&&st.last.a,h:st.last&&st.last.h}));const go=d=>{if(d&&d.tab=='baca'&&d.s)buka(d.s,d.a||1,d.h);else if(d&&d.tab=='quran')tampil('quran')};hot.ready?hot.ready(go):go(hot.data)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){setGps();nx=null;tick()}});
+// ---- PWA: pasang di layar utama dan baca offline
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+{let minta=null;const P=$('pasang'),jalan=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();minta=e;P.hidden=false});addEventListener('appinstalled',()=>{P.hidden=true});
+if(!jalan&&/iPhone|iPad/.test(navigator.userAgent)){P.hidden=false;$('psi').textContent='Caranya'}
+P.onclick=async()=>{if(minta){minta.prompt();await minta.userChoice;minta=null;P.hidden=true}else $('pst').textContent='Di Safari, tekan tombol Bagikan, lalu pilih Tambah ke Layar Utama.'}}
 }
 </script></body></html>
